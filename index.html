@@ -4,68 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>街角理发店</title>
-<meta name="description" content="一个写实的理发店经营游戏，在浏览器里就能玩。这里能试玩最新版，也能看到每次更新了什么。">
+<meta name="description" content="一个写实的理发店经营游戏，用电脑打开网页就能玩。">
+<script>if (matchMedia('(any-pointer: fine)').matches) location.replace('play/' + location.search + location.hash);</script>
 <style>
 @font-face{font-family:Sign;src:url(play/fonts/serif.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--green:#12261f;--deep:#0c1a16;--cream:#f4ead6;--soft:#b9c2b4;--brass:#dcb06a;--red:#c9412f;--line:#2b443a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--green);color:var(--cream);font:17px/1.65 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;overflow-x:clip}
-h1,h2,.play{font-family:Sign,"Noto Serif SC","Songti SC",STSong,serif;font-weight:400}
-.top{position:relative;min-height:min(74vh,760px);display:flex;align-items:flex-end;background:var(--deep) url(shots/hero.jpg) 60% 40%/cover}
-.top::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c1a16 0%,#0c1a16b8 32%,#0c1a1600 72%)}
-.wrap{position:relative;width:min(1180px,100% - 40px);margin-inline:auto}
-.top .wrap{padding:0 0 38px;display:flex;flex-wrap:wrap;gap:22px 40px;align-items:flex-end;justify-content:space-between}
-h1{font-size:clamp(46px,7vw,84px);line-height:1.05;margin:0 0 10px}
-.top p{margin:0;max-width:30em;color:#e6dfcd;text-wrap:pretty}
-.play{display:inline-block;background:linear-gradient(#ecca8b,#c99a52);color:#1a140a;text-decoration:none;font-size:27px;line-height:1;padding:20px 46px 21px;border-radius:7px;box-shadow:0 1px 0 #fff7 inset,0 14px 34px #0009}
-.play:hover{filter:brightness(1.07)}:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-.go small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
-.pole{height:9px;background:repeating-linear-gradient(115deg,#f4ead6 0 16px,var(--red) 16px 32px,#f4ead6 32px 48px,#2f5d8c 48px 64px)}
-.now{background:var(--deep)}.now .wrap{padding:20px 0;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline}
-.now b{color:var(--brass);font-weight:600}.now span{flex:1 1 320px}.now time{color:var(--soft);font-size:14px}
-main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px;padding:46px 0 60px}
-h2{font-size:30px;line-height:1.15;margin:0 0 18px}
-.rel{border-top:1px solid var(--line);padding:18px 0 20px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 20px}
-.rel time{color:var(--brass);font-variant-numeric:tabular-nums}.rel ul{margin:0;padding:0 0 0 1.1em}.rel li{margin:0 0 5px}
-.rel img{width:100%;border-radius:6px;display:block;margin:4px 0 12px}
-ol{list-style:none;margin:0 0 34px;padding:0}ol li{padding:7px 0 7px 30px;position:relative;color:var(--soft)}
-ol li::before{content:"";position:absolute;left:3px;top:15px;width:12px;height:12px;border-radius:50%;border:2px solid #4c685c}
-ol .done{color:var(--cream)}ol .done::before{background:#7fae90;border-color:#7fae90}ol .on{color:var(--brass);font-weight:600}ol .on::before{border-color:var(--brass);background:radial-gradient(var(--brass) 38%,#0000 45%)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:16px}dt{color:var(--brass)}dd{margin:0}
-footer{border-top:1px solid var(--line);padding:22px 0 44px;color:var(--soft);font-size:14px}a{color:var(--brass)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:36px}.rel{grid-template-columns:minmax(0,1fr)}.top{min-height:78vh}}
+body{margin:0;min-height:100vh;display:grid;place-content:center;padding:32px;box-sizing:border-box;background:#0e1a16;color:#f4ead6;font:18px/1.7 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;text-align:center}
+h1{font:900 48px/1.2 Sign,"Noto Serif SC",serif;margin:0 0 16px}p{margin:0;max-width:26em}a{color:#dcb06a}p+p{margin-top:20px}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap">
-  <div><h1>街角理发店</h1><p>盘下一家老店，一把椅子，一把剪刀。客人进门说想要什么样，你照着剪，剪完收钱，再把店一点点做大。</p></div>
-  <div class="go"><a class="play" href="play/">开始玩</a><small id="ver">要用电脑，带鼠标，用 Chrome 或 Edge</small></div>
-</div></div>
-<div class="pole"></div>
-<div class="now"><div class="wrap"><b>正在做</b><span id="now">正在读取</span><time id="ago"></time></div></div>
-<div class="wrap">
-<main>
-  <section><h2>更新了什么</h2><div id="rels"></div></section>
-  <section><h2>做到哪了</h2><ol id="steps"></ol>
-  <h2>怎么玩</h2><dl><dt>W A S D</dt><dd>在店里走</dd><dt>E</dt><dd>招呼客人、收钱、扫地</dd><dt>左键</dt><dd>用手上的工具</dd><dt>空格</dt><dd>左手夹起一绺头发，按着拖能拉起来；再点一下放开</dd><dt>右键拖</dt><dd>绕着客人看，按住 A D W S 也行</dd><dt>滚轮</dt><dd>凑近、拉远</dd><dt>1 到 =</dt><dd>换工具，F 换回上一件</dd><dt>G</dt><dd>哪儿还没剪好，亮给你看</dd><dt>剪刀的亮线</dt><dd>绿色剪这儿正好，红色会剪短，米白还长</dd><dt>按住剪刀</dt><dd>一路剪过去，只剪该剪的；对着红线点一下才会真的剪短。炸开的小卷就贴着外圈这样修圆</dd><dt>推子</dt><dd>换对限位梳，该推的地方会发亮</dd><dt>Enter</dt><dd>剪好了，给客人照镜子</dd></dl></section>
-</main>
-<footer>店和钱存在你这台电脑的浏览器里，更新版本不会清掉。画面里用到的开源素材和作者写在<a href="credits.html">素材来源</a>。</footer>
-</div>
-<script>
-{
-  const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
-  let last = '', at = 0;
-  const draw = s => {
-    at = Date.parse(s.updated); $('now').textContent = s.now; $('ver').textContent = `${s.version} 版。要用电脑，带鼠标，用 Chrome 或 Edge`;
-    $('rels').replaceChildren(...s.releases.map(r => { const d = el('div', '', 'rel'), b = el('div'), u = el('ul'); if (r.shot) { const i = el('img'); i.src = r.shot; i.alt = r.alt || ''; i.loading = 'lazy'; b.append(i); } u.append(...r.items.map(x => el('li', x))); b.append(u); d.append(el('time', r.version), b); return d; }));
-    $('steps').replaceChildren(...s.steps.map(x => el('li', x.name, x.state === 'done' ? 'done' : x.state === 'now' ? 'on' : '')));
-  };
-  const poll = async () => {
-    try { const t = await (await fetch('updates.json?t=' + Date.now(), { cache: 'no-store' })).text(); if (t !== last) { draw(JSON.parse(t)); last = t; } } catch { if (!last) $('now').textContent = '暂时读不到，过一会儿会自动再试'; }
-    if (at) { const m = Math.max(0, Math.round((Date.now() - at) / 6e4)); $('ago').textContent = m < 1 ? '刚刚更新' : m < 60 ? `${m} 分钟前更新` : m < 1440 ? `${Math.floor(m / 60)} 小时前更新` : `${Math.floor(m / 1440)} 天前更新`; }
-  };
-  poll(); setInterval(poll, 30000);
-}
-</script>
+<h1>街角理发店</h1>
+<p>这个游戏要用电脑玩，带鼠标，用 Chrome 或 Edge 打开这个网址。</p>
+<p lang="en">Please open this page on a computer with a mouse, in Chrome or Edge.</p>
+<noscript><p><a href="play/">进游戏</a></p></noscript>
 </body>
 </html>
